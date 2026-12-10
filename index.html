@@ -60,10 +60,11 @@
           <label class="form-check-label" for="b-vr">Vale-refeição / alimentação</label>
         </div>
         <div class="input-group input-group-sm">
-          <input class="form-control item-valor" type="number" min="0" step="any" value="1000" aria-label="Valor do vale-refeição / alimentação">
-          <select class="form-select item-unidade" aria-label="Unidade"><option value="brl" selected>R$/mês</option><option value="pct">% do salário</option></select>
+          <input class="form-control item-valor" type="number" min="0" step="any" value="45" aria-label="Valor do vale-refeição / alimentação">
+          <select class="form-select item-unidade" aria-label="Unidade"><option value="dia" selected>R$/dia</option><option value="brl">R$/mês</option><option value="pct">% do salário</option></select>
         </div>
         <div class="item-resolvido"></div>
+        <div class="form-text">Ticket por dia considera 22 dias úteis no mês.</div>
       </div>
 
       <div class="item" data-grupo="beneficio" data-nome="Plano de saúde (parte da empresa)">
@@ -102,16 +103,17 @@
         <div class="item-resolvido"></div>
       </div>
 
-      <div class="item" data-grupo="beneficio" data-nome="PLR / bônus (média mensal líquida)">
+      <div class="item" data-grupo="beneficio" data-nome="PLR / bônus anual (líquido)">
         <div class="form-check form-switch">
           <input class="form-check-input item-ativo" id="b-plr" type="checkbox" checked>
-          <label class="form-check-label" for="b-plr">PLR / bônus (média mensal líquida)</label>
+          <label class="form-check-label" for="b-plr">PLR / bônus anual (líquido)</label>
         </div>
         <div class="input-group input-group-sm">
-          <input class="form-control item-valor" type="number" min="0" step="any" value="300" aria-label="Valor de PLR ou bônus">
-          <select class="form-select item-unidade" aria-label="Unidade"><option value="brl" selected>R$/mês</option><option value="pct">% do salário</option></select>
+          <input class="form-control item-valor" type="number" min="0" step="any" value="1" aria-label="Valor da PLR ou bônus no ano">
+          <select class="form-select item-unidade" aria-label="Unidade"><option value="sal" selected>salários/ano</option><option value="ano">R$/ano</option></select>
         </div>
         <div class="item-resolvido"></div>
+        <div class="form-text">Paga uma ou duas vezes por ano. Informe o total líquido que cai na conta.</div>
       </div>
 
       <div class="item" data-grupo="beneficio" data-nome="Previdência privada (parte da empresa)">

@@ -7,6 +7,17 @@
   const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const pct = v => (v * 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "%";
 
+  const DIAS_UTEIS = 22;
+
+  // Unidades aceitas nas linhas .item, convertidas de/para R$ por mês
+  const UNIDADES = {
+    brl: { paraMensal: (v, sal) => v, deMensal: (m, sal) => m },
+    pct: { paraMensal: (v, sal) => sal * v / 100, deMensal: (m, sal) => m / sal * 100 },
+    dia: { paraMensal: (v, sal) => v * DIAS_UTEIS, deMensal: (m, sal) => m / DIAS_UTEIS },
+    ano: { paraMensal: (v, sal) => v / 12, deMensal: (m, sal) => m * 12 },
+    sal: { paraMensal: (v, sal) => sal * v / 12, deMensal: (m, sal) => m * 12 / sal },
+  };
+
   // Lê as linhas .item de um grupo e devolve as ligadas em R$/mês
   function lerItens(grupo, salario) {
     const itens = [];
@@ -14,28 +25,34 @@
       const ativo = el.querySelector(".item-ativo").checked;
       const valor = parseFloat(el.querySelector(".item-valor").value) || 0;
       const unidade = el.querySelector(".item-unidade")?.value || "brl";
-      const mensal = unidade === "pct" ? salario * valor / 100 : valor;
+      const mensal = UNIDADES[unidade].paraMensal(valor, salario);
 
       el.classList.toggle("inativo", !ativo);
       const resolvido = el.querySelector(".item-resolvido");
       if (resolvido) {
-        resolvido.textContent = unidade === "pct" ? `= ${brl(mensal)} por mês`
-          : salario > 0 ? `= ${pct(mensal / salario)} do salário` : "";
+        const partes = [];
+        if (unidade !== "brl") partes.push(`${brl(mensal)} por mês`);
+        if (unidade === "ano" || unidade === "sal" || unidade === "dia") partes.push(`${brl(mensal * 12)} por ano`);
+        if (unidade !== "pct" && salario > 0) partes.push(`${pct(mensal / salario)} do salário`);
+        resolvido.textContent = partes.length ? "= " + partes.join(" · ") : "";
       }
       if (ativo && mensal > 0) itens.push({ nome: el.dataset.nome, mensal });
     }
     return itens;
   }
 
-  // Ao trocar R$ ↔ %, converte o valor para manter o mesmo montante
+  // Ao trocar de unidade, converte o valor para manter o mesmo montante
   function converterUnidade(select) {
     const input = select.closest(".item").querySelector(".item-valor");
     const salario = num("salario");
-    const valor = parseFloat(input.value) || 0;
+    const anterior = select.dataset.anterior || "brl";
+    select.dataset.anterior = select.value;
     if (!salario) return;
-    const convertido = select.value === "pct" ? valor / salario * 100 : salario * valor / 100;
-    input.value = Math.round(convertido * 100) / 100;
+    const mensal = UNIDADES[anterior].paraMensal(parseFloat(input.value) || 0, salario);
+    input.value = Math.round(UNIDADES[select.value].deMensal(mensal, salario) * 100) / 100;
   }
+
+  document.querySelectorAll(".item-unidade").forEach(s => s.dataset.anterior = s.value);
 
   function renderClt(r) {
     $("cltLinhas").innerHTML = r.linhas.map(l => `
