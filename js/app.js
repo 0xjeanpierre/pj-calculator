@@ -57,11 +57,11 @@
   function renderClt(r) {
     $("cltLinhas").innerHTML = r.linhas.map(l => `
       <tr class="${l.foraDoTotal ? "fora" : ""}">
-        <td>${l.nome}${l.foraDoTotal ? ' <span class="badge text-bg-light">não somado</span>' : ""}</td>
+        <td>${l.nome}${l.foraDoTotal ? ' <span class="badge bg-secondary-lt ms-1">não somado</span>' : ""}</td>
         <td class="text-end">${brl(l.bruto)}</td>
         <td class="text-end desconto">${l.inss ? "− " + brl(l.inss) : "–"}</td>
         <td class="text-end desconto">${l.ir ? "− " + brl(l.ir) : "–"}</td>
-        <td class="text-end fw-semibold">${brl(l.liquido)}</td>
+        <td class="text-end fw-medium">${brl(l.liquido)}</td>
       </tr>`).join("");
     $("cltTotal").innerHTML = `
       <tr>
@@ -76,30 +76,62 @@
       `com ~${pct(Calc.ENCARGOS_EMPRESA)} de encargos sobre a folha + FGTS + benefícios.`;
   }
 
+  const ESTILO = {
+    "Cooperado": { icone: "users", cor: "purple" },
+    "PJ Simples · Anexo III": { icone: "building", cor: "blue" },
+    "PJ Simples · Anexo V": { icone: "building-skyscraper", cor: "orange" },
+  };
+  const carga = r => (r.receita ? (r.receita - r.liquido) / r.receita : 0);
+
+  // Linhas compactas do painel de resultado
+  function linhaResumo(titulo, r, melhor) {
+    const { icone, cor } = ESTILO[titulo];
+    return `
+      <div class="modelo-linha ${melhor ? "melhor" : ""}">
+        <span class="avatar bg-${cor}-lt"><i class="ti ti-${icone}"></i></span>
+        <div class="flex-fill">
+          <div class="fw-medium">${titulo}</div>
+          <div class="text-secondary small">${pct(carga(r))} vai para impostos e custos</div>
+        </div>
+        <div class="text-end">
+          <div class="valor-modelo">${brl(r.faturamento)}</div>
+          ${melhor ? '<span class="badge bg-green-lt">menor valor</span>' : ""}
+        </div>
+      </div>`;
+  }
+
+  // Cartões com o passo a passo de cada modelo
   function cardModelo(titulo, nota, r, meses, melhor) {
+    const { icone, cor } = ESTILO[titulo];
     const linhas = r.descontos.map(d => `
-      <li class="${d.custo ? "custo" : "desconto"}">
-        <span>${d.nome}${d.aliquota !== undefined ? ` <small>(${pct(d.aliquota)})</small>` : ""}</span>
+      <div class="detalhe-linha ${d.custo ? "custo" : "desconto"}">
+        <span>${d.nome}${d.aliquota !== undefined ? ` <span class="text-secondary">${pct(d.aliquota)}</span>` : ""}</span>
         <span>− ${brl(d.anual)}</span>
-      </li>`).join("");
-    const descontoTotal = r.receita - r.liquido;
+      </div>`).join("");
     return `
       <div class="col-md-4">
-        <div class="card p-3 h-100 modelo ${melhor ? "melhor" : ""}">
-          ${melhor ? '<span class="badge text-bg-success selo">Menor valor</span>' : ""}
-          <div class="rotulo">${titulo}</div>
-          <div class="valor">${brl(r.faturamento)}</div>
-          <div class="small text-muted mb-2">por mês, faturando ${meses} meses no ano</div>
-          ${nota ? `<div class="small mb-2">${nota}</div>` : ""}
-          <ul class="list-unstyled small detalhe mb-2">
-            <li><span>Faturamento no ano</span><span>${brl(r.receita)}</span></li>
+        <div class="card h-100 ${melhor ? "card-melhor" : ""}">
+          ${melhor ? '<div class="ribbon bg-green">menor valor</div>' : ""}
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <span class="avatar bg-${cor}-lt me-2"><i class="ti ti-${icone}"></i></span>
+              <div>
+                <div class="fw-medium">${titulo}</div>
+                <div class="h2 m-0">${brl(r.faturamento)}<span class="text-secondary fs-5 fw-normal"> /mês</span></div>
+              </div>
+            </div>
+            ${nota ? `<div class="text-secondary small mb-2">${nota}</div>` : ""}
+            <div class="detalhe-linha"><span>Faturamento (${meses} meses)</span><span>${brl(r.receita)}</span></div>
             ${linhas}
-            <li class="total"><span>Líquido no ano</span><span>${brl(r.liquido)}</span></li>
-          </ul>
-          <div class="small text-muted mt-auto">
-            Impostos e custos: ${pct(r.receita ? descontoTotal / r.receita : 0)} do faturamento
+            <div class="detalhe-linha total"><span>Líquido no ano</span><span>${brl(r.liquido)}</span></div>
+            <div class="mt-3">
+              <div class="d-flex justify-content-between small text-secondary mb-1">
+                <span>Impostos e custos</span><span>${pct(carga(r))}</span>
+              </div>
+              <div class="progress progress-sm"><div class="progress-bar bg-${cor}" style="width: ${Math.min(100, carga(r) * 100)}%"></div></div>
+            </div>
+            ${r.avisos.map(a => `<div class="small text-danger mt-2">${a}</div>`).join("")}
           </div>
-          ${r.avisos.map(a => `<div class="small text-danger mt-1">${a}</div>`).join("")}
         </div>
       </div>`;
   }
@@ -109,25 +141,19 @@
       $("propostaResultado").innerHTML = "";
       return;
     }
-    const linhas = simuladores.map(({ titulo, simular }) => {
+    $("propostaResultado").innerHTML = `<div class="mt-2">${simuladores.map(({ titulo, simular }) => {
       const r = simular(valor);
       const diferenca = r.liquido - pacote;
-      const classe = diferenca >= 0 ? "text-success" : "text-danger";
+      const sinal = diferenca >= 0 ? "+" : "−";
       return `
-        <tr>
-          <td>${titulo}</td>
-          <td class="text-end">${brl(r.liquido / 12)}</td>
-          <td class="text-end">${brl(r.liquido)}</td>
-          <td class="text-end ${classe}">${diferenca >= 0 ? "+" : "−"} ${brl(Math.abs(diferenca))}
-            <small>(${diferenca >= 0 ? "+" : "−"}${pct(Math.abs(pacote ? diferenca / pacote : 0))})</small></td>
-        </tr>`;
-    }).join("");
-    $("propostaResultado").innerHTML = `
-      <table class="table table-sm align-middle mb-0">
-        <thead><tr><th>Modelo</th><th class="text-end">Líquido médio/mês</th><th class="text-end">Líquido no ano</th>
-          <th class="text-end">Diferença para o pacote CLT</th></tr></thead>
-        <tbody>${linhas}</tbody>
-      </table>`;
+        <div class="detalhe-linha">
+          <span>${titulo}<br><span class="text-secondary small">${brl(r.liquido / 12)} líquido/mês</span></span>
+          <span class="text-end">
+            <span class="badge ${diferenca >= 0 ? "bg-green-lt" : "bg-red-lt"}">${sinal} ${pct(Math.abs(pacote ? diferenca / pacote : 0))}</span><br>
+            <span class="small ${diferenca >= 0 ? "text-green" : "text-red"}">${sinal} ${brl(Math.abs(diferenca))}/ano</span>
+          </span>
+        </div>`;
+    }).join("")}</div>`;
   }
 
   function calcular() {
@@ -145,11 +171,11 @@
     const meses = $("tirarFerias").checked ? 11 : 12;
 
     $("rLiquido").textContent = brl(clt.liquidoMensal);
-    $("rLiquidoDetalhe").textContent = `salário − ${brl(clt.inssMensal)} de INSS − ${brl(clt.irMensal)} de IR`;
+    $("rLiquidoDetalhe").textContent = `Salário − ${brl(clt.inssMensal)} de INSS − ${brl(clt.irMensal)} de IR`;
     $("rPacote").textContent = brl(pacote);
-    $("rPacoteMes").textContent = `${brl(pacote / 12)} por mês, em média`;
+    $("rPacoteMes").textContent = `pacote = ${brl(pacote / 12)}/mês em média`;
     $("rAlvo").textContent = brl(alvo);
-    $("rAlvoDetalhe").textContent = `pacote + ${num("margem")}% de margem (${brl(alvo / 12)} por mês)`;
+    $("rAlvoDetalhe").textContent = `alvo com ${num("margem")}% de margem`;
     renderClt(clt);
 
     const custosPj = lerItens("pj", salario);
@@ -179,6 +205,9 @@
     resultados[2].nota = `Pró-labore de ${brl(resultados[2].proLabore)} por mês (1 salário mínimo).`;
     const menor = Math.min(...resultados.map(r => r.faturamento));
 
+    $("modelosResumo").innerHTML = simuladores.map((s, i) =>
+      linhaResumo(s.titulo, resultados[i], resultados[i].faturamento === menor)
+    ).join("");
     $("modelos").innerHTML = simuladores.map((s, i) =>
       cardModelo(s.titulo, s.nota || resultados[i].nota, resultados[i], meses, resultados[i].faturamento === menor)
     ).join("");

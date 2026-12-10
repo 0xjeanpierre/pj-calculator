@@ -4,440 +4,524 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CLT × PJ × Cooperado</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://rsms.me/inter/inter.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.2/dist/css/tabler.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.57.0/dist/tabler-icons.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
+  <script src="js/tema.js"></script>
 </head>
 <body>
-<main class="container py-3">
+<div class="page">
 
-  <div class="hero p-3 mb-3">
-    <h1 class="h3 fw-bold mb-1">Quanto cobrar como PJ ou cooperado?</h1>
-    <p class="mb-0 opacity-75">
-      Informe o seu pacote CLT (salário, 13º, férias, FGTS e benefícios) e veja quanto faturar para empatar,
-      já descontando impostos, INSS, taxa da cooperativa e contador.
-    </p>
-  </div>
+  <header class="navbar navbar-expand d-print-none">
+    <div class="container-xl">
+      <span class="navbar-brand">
+        <span class="marca"><i class="ti ti-calculator"></i></span>
+        CLT × PJ
+      </span>
+      <div class="navbar-nav flex-row ms-auto">
+        <a class="nav-link px-2" href="https://github.com/0xjeanpierre/pj-calculator" target="_blank" rel="noopener"
+           title="Código no GitHub"><i class="ti ti-brand-github fs-2"></i></a>
+        <button class="nav-link px-2 border-0 bg-transparent" id="tema" type="button" title="Alternar tema claro/escuro">
+          <i class="ti ti-moon fs-2 icone-escuro"></i><i class="ti ti-sun fs-2 icone-claro"></i>
+        </button>
+      </div>
+    </div>
+  </header>
 
-  <!-- 1. Pacote CLT -->
-  <section class="card p-3 mb-3">
-    <h2 class="h5 fw-bold mb-2"><span class="passo">1</span> Seu pacote CLT</h2>
-
-    <div class="row g-2">
-      <div class="col-sm-6">
-        <label class="form-label" for="salario">Salário bruto mensal (R$)</label>
-        <input class="form-control" id="salario" type="number" min="0" step="100" value="7200">
-      </div>
-      <div class="col-sm-6">
-        <label class="form-label" for="dependentes">Dependentes para o IR</label>
-        <input class="form-control" id="dependentes" type="number" min="0" step="1" value="0">
-        <div class="form-text">Cada dependente reduz a base do IR em R$ 189,59/mês.</div>
-      </div>
-      <div class="col-sm-6">
-        <div class="form-check form-switch">
-          <input class="form-check-input" id="contarFgts" type="checkbox" checked>
-          <label class="form-check-label" for="contarFgts">Contar o FGTS como parte do pacote</label>
-        </div>
-        <div class="form-text">O FGTS é seu, mas fica preso na Caixa e só sai em casos específicos.</div>
-      </div>
-      <div class="col-sm-6">
-        <div class="form-check form-switch">
-          <input class="form-check-input" id="venderFerias" type="checkbox">
-          <label class="form-check-label" for="venderFerias">Vender 10 dias de férias (abono pecuniário)</label>
-        </div>
-        <div class="form-text">Os 10 dias vendidos são isentos de INSS e IR.</div>
+  <div class="page-wrapper">
+    <div class="page-header">
+      <div class="container-xl">
+        <div class="page-pretitle">Calculadora 2026</div>
+        <h1 class="page-title fs-1">Quanto cobrar como PJ ou cooperado?</h1>
+        <p class="text-secondary mt-1 mb-0">
+          Informe seu pacote CLT e veja quanto faturar para empatar, já com INSS, IR, DAS, taxa da cooperativa e contador.
+        </p>
       </div>
     </div>
 
-    <h3 class="h6 fw-bold mt-3 mb-1">Benefícios</h3>
-    <p class="small text-muted mb-2">
-      Ligue os que você recebe e informe o valor por mês ou em % do salário. Use o valor líquido, que é o que você
-      teria que pagar do próprio bolso como PJ.
-    </p>
-    <div class="itens">
-      <div class="item" data-grupo="beneficio" data-nome="Vale-refeição / alimentação">
-        <div class="form-check form-switch">
-          <input class="form-check-input item-ativo" id="b-vr" type="checkbox" checked>
-          <label class="form-check-label" for="b-vr">Vale-refeição / alimentação</label>
-        </div>
-        <div class="input-group input-group-sm">
-          <input class="form-control item-valor" type="number" min="0" step="any" value="45" aria-label="Valor do vale-refeição / alimentação">
-          <select class="form-select item-unidade" aria-label="Unidade"><option value="dia" selected>R$/dia</option><option value="brl">R$/mês</option><option value="pct">% do salário</option></select>
-        </div>
-        <div class="item-resolvido"></div>
-        <div class="form-text">Ticket por dia considera 22 dias úteis no mês.</div>
-      </div>
+    <div class="page-body">
+      <div class="container-xl">
+        <div class="row g-3">
 
-      <div class="item" data-grupo="beneficio" data-nome="Plano de saúde (parte da empresa)">
-        <div class="form-check form-switch">
-          <input class="form-check-input item-ativo" id="b-saude" type="checkbox" checked>
-          <label class="form-check-label" for="b-saude">Plano de saúde (parte paga pela empresa)</label>
-        </div>
-        <div class="input-group input-group-sm">
-          <input class="form-control item-valor" type="number" min="0" step="any" value="500" aria-label="Valor do plano de saúde">
-          <select class="form-select item-unidade" aria-label="Unidade"><option value="brl" selected>R$/mês</option><option value="pct">% do salário</option></select>
-        </div>
-        <div class="item-resolvido"></div>
-      </div>
+          <!-- Entradas -->
+          <div class="col-lg-7">
 
-      <div class="item" data-grupo="beneficio" data-nome="Plano odontológico">
-        <div class="form-check form-switch">
-          <input class="form-check-input item-ativo" id="b-odonto" type="checkbox">
-          <label class="form-check-label" for="b-odonto">Plano odontológico</label>
-        </div>
-        <div class="input-group input-group-sm">
-          <input class="form-control item-valor" type="number" min="0" step="any" value="30" aria-label="Valor do plano odontológico">
-          <select class="form-select item-unidade" aria-label="Unidade"><option value="brl" selected>R$/mês</option><option value="pct">% do salário</option></select>
-        </div>
-        <div class="item-resolvido"></div>
-      </div>
+            <div class="card mb-3">
+              <div class="card-header">
+                <span class="avatar avatar-sm bg-blue-lt me-2"><i class="ti ti-id-badge-2"></i></span>
+                <div>
+                  <h2 class="card-title">Seu pacote CLT</h2>
+                  <div class="card-subtitle">Salário, 13º, férias, FGTS e benefícios</div>
+                </div>
+              </div>
 
-      <div class="item" data-grupo="beneficio" data-nome="Seguro de vida">
-        <div class="form-check form-switch">
-          <input class="form-check-input item-ativo" id="b-seguro" type="checkbox">
-          <label class="form-check-label" for="b-seguro">Seguro de vida</label>
-        </div>
-        <div class="input-group input-group-sm">
-          <input class="form-control item-valor" type="number" min="0" step="any" value="20" aria-label="Valor do seguro de vida">
-          <select class="form-select item-unidade" aria-label="Unidade"><option value="brl" selected>R$/mês</option><option value="pct">% do salário</option></select>
-        </div>
-        <div class="item-resolvido"></div>
-      </div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-sm-7">
+                    <label class="form-label" for="salario">Salário bruto mensal</label>
+                    <div class="input-group">
+                      <span class="input-group-text">R$</span>
+                      <input class="form-control fs-3 fw-medium" id="salario" type="number" min="0" step="100" value="7200">
+                    </div>
+                  </div>
+                  <div class="col-sm-5">
+                    <label class="form-label" for="dependentes">
+                      Dependentes no IR
+                      <span class="form-help ms-1" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus"
+                            data-bs-content="Cada dependente reduz a base do Imposto de Renda em R$ 189,59 por mês.">?</span>
+                    </label>
+                    <input class="form-control" id="dependentes" type="number" min="0" step="1" value="0">
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-check form-switch m-0">
+                      <input class="form-check-input" id="contarFgts" type="checkbox" checked>
+                      <span class="form-check-label">Contar o FGTS no pacote</span>
+                      <span class="form-check-description">É seu, mas fica preso na Caixa.</span>
+                    </label>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-check form-switch m-0">
+                      <input class="form-check-input" id="venderFerias" type="checkbox">
+                      <span class="form-check-label">Vender 10 dias de férias</span>
+                      <span class="form-check-description">Abono pecuniário, isento de INSS e IR.</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
 
-      <div class="item" data-grupo="beneficio" data-nome="PLR / bônus anual (líquido)">
-        <div class="form-check form-switch">
-          <input class="form-check-input item-ativo" id="b-plr" type="checkbox" checked>
-          <label class="form-check-label" for="b-plr">PLR / bônus anual (líquido)</label>
-        </div>
-        <div class="input-group input-group-sm">
-          <input class="form-control item-valor" type="number" min="0" step="any" value="1" aria-label="Valor da PLR ou bônus no ano">
-          <select class="form-select item-unidade" aria-label="Unidade"><option value="sal" selected>salários/ano</option><option value="ano">R$/ano</option></select>
-        </div>
-        <div class="item-resolvido"></div>
-        <div class="form-text">Paga uma ou duas vezes por ano. Informe o total líquido que cai na conta.</div>
-      </div>
+              <div class="card-body">
+                <div class="subheader mb-2">
+                  Benefícios
+                  <span class="form-help ms-1" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus"
+                        data-bs-content="Use o valor líquido: é o que você teria que pagar do próprio bolso como PJ.">?</span>
+                </div>
+                <div class="itens">
+                  <div class="item" data-grupo="beneficio" data-nome="Vale-refeição / alimentação">
+                    <div class="item-topo">
+                      <label class="form-check form-switch m-0"><input class="form-check-input item-ativo" type="checkbox" checked><span class="form-check-label">Vale-refeição / alimentação</span></label>
+                      <span class="form-help" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-content="Ticket por dia considera 22 dias úteis no mês.">?</span>
+                    </div>
+                    <div class="input-group input-group-sm">
+                      <input class="form-control item-valor" type="number" min="0" step="any" value="45" aria-label="Valor do vale-refeição / alimentação">
+                      <select class="form-select item-unidade" aria-label="Unidade"><option value="dia" selected>R$/dia</option><option value="brl">R$/mês</option><option value="pct">% salário</option></select>
+                    </div>
+                    <div class="item-resolvido"></div>
+                  </div>
 
-      <div class="item" data-grupo="beneficio" data-nome="Previdência privada (parte da empresa)">
-        <div class="form-check form-switch">
-          <input class="form-check-input item-ativo" id="b-prev" type="checkbox">
-          <label class="form-check-label" for="b-prev">Previdência privada (contrapartida da empresa)</label>
-        </div>
-        <div class="input-group input-group-sm">
-          <input class="form-control item-valor" type="number" min="0" step="any" value="4" aria-label="Valor da previdência privada">
-          <select class="form-select item-unidade" aria-label="Unidade"><option value="brl">R$/mês</option><option value="pct" selected>% do salário</option></select>
-        </div>
-        <div class="item-resolvido"></div>
-      </div>
+                  <div class="item" data-grupo="beneficio" data-nome="Plano de saúde (parte da empresa)">
+                    <div class="item-topo">
+                      <label class="form-check form-switch m-0"><input class="form-check-input item-ativo" type="checkbox" checked><span class="form-check-label">Plano de saúde</span></label>
+                      <span class="form-help" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-content="Parte paga pela empresa. Como PJ você contrataria um plano próprio.">?</span>
+                    </div>
+                    <div class="input-group input-group-sm">
+                      <input class="form-control item-valor" type="number" min="0" step="any" value="500" aria-label="Valor do plano de saúde">
+                      <select class="form-select item-unidade" aria-label="Unidade"><option value="brl" selected>R$/mês</option><option value="pct">% salário</option></select>
+                    </div>
+                    <div class="item-resolvido"></div>
+                  </div>
 
-      <div class="item" data-grupo="beneficio" data-nome="Vale-transporte / auxílio home office">
-        <div class="form-check form-switch">
-          <input class="form-check-input item-ativo" id="b-vt" type="checkbox">
-          <label class="form-check-label" for="b-vt">Vale-transporte / auxílio home office</label>
-        </div>
-        <div class="input-group input-group-sm">
-          <input class="form-control item-valor" type="number" min="0" step="any" value="150" aria-label="Valor do vale-transporte ou auxílio home office">
-          <select class="form-select item-unidade" aria-label="Unidade"><option value="brl" selected>R$/mês</option><option value="pct">% do salário</option></select>
-        </div>
-        <div class="item-resolvido"></div>
-      </div>
+                  <div class="item" data-grupo="beneficio" data-nome="PLR / bônus anual (líquido)">
+                    <div class="item-topo">
+                      <label class="form-check form-switch m-0"><input class="form-check-input item-ativo" type="checkbox" checked><span class="form-check-label">PLR / bônus anual</span></label>
+                      <span class="form-help" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-content="Paga uma ou duas vezes por ano. Informe o total líquido que cai na conta.">?</span>
+                    </div>
+                    <div class="input-group input-group-sm">
+                      <input class="form-control item-valor" type="number" min="0" step="any" value="1" aria-label="Valor da PLR ou bônus no ano">
+                      <select class="form-select item-unidade" aria-label="Unidade"><option value="sal" selected>salários/ano</option><option value="ano">R$/ano</option></select>
+                    </div>
+                    <div class="item-resolvido"></div>
+                  </div>
 
-      <div class="item" data-grupo="beneficio" data-nome="Outros benefícios">
-        <div class="form-check form-switch">
-          <input class="form-check-input item-ativo" id="b-outros" type="checkbox">
-          <label class="form-check-label" for="b-outros">Outros (academia, educação, auxílio-creche)</label>
-        </div>
-        <div class="input-group input-group-sm">
-          <input class="form-control item-valor" type="number" min="0" step="any" value="0" aria-label="Valor de outros benefícios">
-          <select class="form-select item-unidade" aria-label="Unidade"><option value="brl" selected>R$/mês</option><option value="pct">% do salário</option></select>
-        </div>
-        <div class="item-resolvido"></div>
-      </div>
-    </div>
+                  <div class="item" data-grupo="beneficio" data-nome="Plano odontológico">
+                    <div class="item-topo">
+                      <label class="form-check form-switch m-0"><input class="form-check-input item-ativo" type="checkbox"><span class="form-check-label">Plano odontológico</span></label>
+                    </div>
+                    <div class="input-group input-group-sm">
+                      <input class="form-control item-valor" type="number" min="0" step="any" value="30" aria-label="Valor do plano odontológico">
+                      <select class="form-select item-unidade" aria-label="Unidade"><option value="brl" selected>R$/mês</option><option value="pct">% salário</option></select>
+                    </div>
+                    <div class="item-resolvido"></div>
+                  </div>
 
-    <h3 class="h6 fw-bold mt-3 mb-1">Rescisão (se for demitido sem justa causa)</h3>
-    <p class="small text-muted mb-2">
-      Só existe se a empresa te demitir. Ligue se quiser somar ao pacote uma reserva mensal para isso.
-    </p>
-    <div class="itens">
-      <div class="item" data-grupo="beneficio" data-nome="Aviso prévio indenizado (reserva)">
-        <div class="form-check form-switch">
-          <input class="form-check-input item-ativo" id="r-aviso" type="checkbox">
-          <label class="form-check-label" for="r-aviso">Aviso prévio indenizado</label>
-        </div>
-        <div class="input-group input-group-sm">
-          <input class="form-control item-valor" type="number" min="0" step="any" value="8.33" aria-label="Reserva para aviso prévio">
-          <select class="form-select item-unidade" aria-label="Unidade"><option value="brl">R$/mês</option><option value="pct" selected>% do salário</option></select>
-        </div>
-        <div class="item-resolvido"></div>
-        <div class="form-text">8,33% = 1 salário a cada 12 meses. São 30 dias + 3 por ano de casa, até 90 dias.</div>
-      </div>
+                  <div class="item" data-grupo="beneficio" data-nome="Seguro de vida">
+                    <div class="item-topo">
+                      <label class="form-check form-switch m-0"><input class="form-check-input item-ativo" type="checkbox"><span class="form-check-label">Seguro de vida</span></label>
+                    </div>
+                    <div class="input-group input-group-sm">
+                      <input class="form-control item-valor" type="number" min="0" step="any" value="20" aria-label="Valor do seguro de vida">
+                      <select class="form-select item-unidade" aria-label="Unidade"><option value="brl" selected>R$/mês</option><option value="pct">% salário</option></select>
+                    </div>
+                    <div class="item-resolvido"></div>
+                  </div>
 
-      <div class="item" data-grupo="beneficio" data-nome="Multa de 40% do FGTS (reserva)">
-        <div class="form-check form-switch">
-          <input class="form-check-input item-ativo" id="r-multa" type="checkbox">
-          <label class="form-check-label" for="r-multa">Multa de 40% do FGTS</label>
-        </div>
-        <div class="input-group input-group-sm">
-          <input class="form-control item-valor" type="number" min="0" step="any" value="3.56" aria-label="Reserva para multa do FGTS">
-          <select class="form-select item-unidade" aria-label="Unidade"><option value="brl">R$/mês</option><option value="pct" selected>% do salário</option></select>
-        </div>
-        <div class="item-resolvido"></div>
-        <div class="form-text">3,56% = 40% de todo o FGTS depositado no ano, dividido por 12.</div>
-      </div>
-    </div>
-  </section>
+                  <div class="item" data-grupo="beneficio" data-nome="Previdência privada (parte da empresa)">
+                    <div class="item-topo">
+                      <label class="form-check form-switch m-0"><input class="form-check-input item-ativo" type="checkbox"><span class="form-check-label">Previdência privada</span></label>
+                      <span class="form-help" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-content="Contrapartida que a empresa deposita no seu plano.">?</span>
+                    </div>
+                    <div class="input-group input-group-sm">
+                      <input class="form-control item-valor" type="number" min="0" step="any" value="4" aria-label="Valor da previdência privada">
+                      <select class="form-select item-unidade" aria-label="Unidade"><option value="brl">R$/mês</option><option value="pct" selected>% salário</option></select>
+                    </div>
+                    <div class="item-resolvido"></div>
+                  </div>
 
-  <!-- 2. PJ e cooperado -->
-  <section class="card p-3 mb-3">
-    <h2 class="h5 fw-bold mb-2"><span class="passo">2</span> Como PJ ou cooperado</h2>
+                  <div class="item" data-grupo="beneficio" data-nome="Vale-transporte / auxílio home office">
+                    <div class="item-topo">
+                      <label class="form-check form-switch m-0"><input class="form-check-input item-ativo" type="checkbox"><span class="form-check-label">VT / auxílio home office</span></label>
+                    </div>
+                    <div class="input-group input-group-sm">
+                      <input class="form-control item-valor" type="number" min="0" step="any" value="150" aria-label="Valor do vale-transporte ou auxílio home office">
+                      <select class="form-select item-unidade" aria-label="Unidade"><option value="brl" selected>R$/mês</option><option value="pct">% salário</option></select>
+                    </div>
+                    <div class="item-resolvido"></div>
+                  </div>
 
-    <div class="row g-2">
-      <div class="col-sm-6">
-        <label class="form-label" for="margem">Margem de segurança (%)</label>
-        <input class="form-control" id="margem" type="number" min="0" step="5" value="10">
-        <div class="form-text">Reserva para meses sem contrato, reajustes e imprevistos.</div>
-      </div>
-      <div class="col-sm-6 d-flex flex-column justify-content-end">
-        <div class="form-check form-switch">
-          <input class="form-check-input" id="tirarFerias" type="checkbox" checked>
-          <label class="form-check-label" for="tirarFerias">Tirar 30 dias de férias (faturar 11 meses)</label>
-        </div>
-        <div class="form-text">PJ e cooperado não recebem nas férias. Os custos fixos continuam nos 12 meses.</div>
-      </div>
-    </div>
+                  <div class="item" data-grupo="beneficio" data-nome="Outros benefícios">
+                    <div class="item-topo">
+                      <label class="form-check form-switch m-0"><input class="form-check-input item-ativo" type="checkbox"><span class="form-check-label">Outros benefícios</span></label>
+                      <span class="form-help" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-content="Academia, educação, auxílio-creche etc.">?</span>
+                    </div>
+                    <div class="input-group input-group-sm">
+                      <input class="form-control item-valor" type="number" min="0" step="any" value="0" aria-label="Valor de outros benefícios">
+                      <select class="form-select item-unidade" aria-label="Unidade"><option value="brl" selected>R$/mês</option><option value="pct">% salário</option></select>
+                    </div>
+                    <div class="item-resolvido"></div>
+                  </div>
+                </div>
+              </div>
 
-    <h3 class="h6 fw-bold mt-3 mb-1">Custos mensais do PJ</h3>
-    <p class="small text-muted mb-2">Despesas que a empresa passa a ter, além dos impostos.</p>
-    <div class="itens">
-      <div class="item" data-grupo="pj" data-nome="Contador">
-        <div class="form-check form-switch">
-          <input class="form-check-input item-ativo" id="pj-contador" type="checkbox" checked>
-          <label class="form-check-label" for="pj-contador">Contador</label>
-        </div>
-        <div class="input-group input-group-sm">
-          <input class="form-control item-valor" type="number" min="0" step="any" value="250" aria-label="Mensalidade do contador">
-          <span class="input-group-text">R$/mês</span>
-        </div>
-        <div class="form-text">Costuma ficar entre R$ 150 e R$ 500 por mês.</div>
-      </div>
+              <div class="card-body">
+                <div class="subheader mb-2">
+                  Rescisão
+                  <span class="form-help ms-1" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus"
+                        data-bs-content="Só existe se a empresa te demitir sem justa causa. Ligue para somar ao pacote uma reserva mensal para isso.">?</span>
+                </div>
+                <div class="itens">
+                  <div class="item" data-grupo="beneficio" data-nome="Aviso prévio indenizado (reserva)">
+                    <div class="item-topo">
+                      <label class="form-check form-switch m-0"><input class="form-check-input item-ativo" type="checkbox"><span class="form-check-label">Aviso prévio indenizado</span></label>
+                      <span class="form-help" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-content="8,33% = 1 salário a cada 12 meses. São 30 dias + 3 por ano de casa, até 90 dias.">?</span>
+                    </div>
+                    <div class="input-group input-group-sm">
+                      <input class="form-control item-valor" type="number" min="0" step="any" value="8.33" aria-label="Reserva para aviso prévio">
+                      <select class="form-select item-unidade" aria-label="Unidade"><option value="brl">R$/mês</option><option value="pct" selected>% salário</option></select>
+                    </div>
+                    <div class="item-resolvido"></div>
+                  </div>
 
-      <div class="item" data-grupo="pj" data-nome="Certificado digital, alvará e taxas">
-        <div class="form-check form-switch">
-          <input class="form-check-input item-ativo" id="pj-taxas" type="checkbox" checked>
-          <label class="form-check-label" for="pj-taxas">Certificado digital, alvará e taxas</label>
-        </div>
-        <div class="input-group input-group-sm">
-          <input class="form-control item-valor" type="number" min="0" step="any" value="30" aria-label="Taxas mensais">
-          <span class="input-group-text">R$/mês</span>
-        </div>
-        <div class="form-text">Média mensal dos custos anuais (e-CNPJ, TFE/alvará da prefeitura).</div>
-      </div>
+                  <div class="item" data-grupo="beneficio" data-nome="Multa de 40% do FGTS (reserva)">
+                    <div class="item-topo">
+                      <label class="form-check form-switch m-0"><input class="form-check-input item-ativo" type="checkbox"><span class="form-check-label">Multa de 40% do FGTS</span></label>
+                      <span class="form-help" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-content="3,56% = 40% de todo o FGTS depositado no ano, dividido por 12.">?</span>
+                    </div>
+                    <div class="input-group input-group-sm">
+                      <input class="form-control item-valor" type="number" min="0" step="any" value="3.56" aria-label="Reserva para multa do FGTS">
+                      <select class="form-select item-unidade" aria-label="Unidade"><option value="brl">R$/mês</option><option value="pct" selected>% salário</option></select>
+                    </div>
+                    <div class="item-resolvido"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-      <div class="item" data-grupo="pj" data-nome="Conta PJ e tarifas bancárias">
-        <div class="form-check form-switch">
-          <input class="form-check-input item-ativo" id="pj-banco" type="checkbox">
-          <label class="form-check-label" for="pj-banco">Conta PJ e tarifas bancárias</label>
-        </div>
-        <div class="input-group input-group-sm">
-          <input class="form-control item-valor" type="number" min="0" step="any" value="0" aria-label="Tarifas bancárias">
-          <span class="input-group-text">R$/mês</span>
-        </div>
-      </div>
+            <div class="card">
+              <div class="card-header">
+                <span class="avatar avatar-sm bg-green-lt me-2"><i class="ti ti-briefcase"></i></span>
+                <div>
+                  <h2 class="card-title">Como PJ ou cooperado</h2>
+                  <div class="card-subtitle">Margem, férias e custos que passam a ser seus</div>
+                </div>
+              </div>
 
-      <div class="item" data-grupo="pj" data-nome="Outros custos do PJ">
-        <div class="form-check form-switch">
-          <input class="form-check-input item-ativo" id="pj-outros" type="checkbox">
-          <label class="form-check-label" for="pj-outros">Outros (equipamento, cursos, coworking)</label>
-        </div>
-        <div class="input-group input-group-sm">
-          <input class="form-control item-valor" type="number" min="0" step="any" value="0" aria-label="Outros custos do PJ">
-          <span class="input-group-text">R$/mês</span>
-        </div>
-      </div>
-    </div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-sm-5">
+                    <label class="form-label" for="margem">
+                      Margem de segurança
+                      <span class="form-help ms-1" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus"
+                            data-bs-content="Reserva para meses sem contrato, reajustes e imprevistos.">?</span>
+                    </label>
+                    <div class="input-group">
+                      <input class="form-control" id="margem" type="number" min="0" step="5" value="10">
+                      <span class="input-group-text">%</span>
+                    </div>
+                  </div>
+                  <div class="col-sm-7 d-flex align-items-end">
+                    <label class="form-check form-switch m-0">
+                      <input class="form-check-input" id="tirarFerias" type="checkbox" checked>
+                      <span class="form-check-label">Tirar 30 dias de férias (faturar 11 meses)</span>
+                      <span class="form-check-description">Os custos fixos continuam nos 12 meses.</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
 
-    <h3 class="h6 fw-bold mt-3 mb-1">Cooperativa</h3>
-    <div class="row g-2">
-      <div class="col-sm-4">
-        <label class="form-label" for="taxaAdm">Taxa administrativa (%)</label>
-        <input class="form-control" id="taxaAdm" type="number" min="0" max="100" step="0.5" value="5">
-        <div class="form-text">Parte que a cooperativa retém (inclui fundos).</div>
-      </div>
-      <div class="col-sm-4">
-        <label class="form-label" for="inssCoop">INSS do cooperado</label>
-        <select class="form-select" id="inssCoop">
-          <option value="0.11" selected>11% (serviço para empresa)</option>
-          <option value="0.20">20% (serviço para pessoa física)</option>
-        </select>
-        <div class="form-text">Sempre limitado ao teto de R$ 8.475,55.</div>
-      </div>
-      <div class="col-sm-4">
-        <div class="item" data-grupo="coop" data-nome="Outros custos do cooperado">
-          <div class="form-check form-switch">
-            <input class="form-check-input item-ativo" id="coop-outros" type="checkbox">
-            <label class="form-check-label" for="coop-outros">Outros custos</label>
+              <div class="card-body">
+                <div class="subheader mb-2">Custos mensais do PJ</div>
+                <div class="itens">
+                  <div class="item" data-grupo="pj" data-nome="Contador">
+                    <div class="item-topo">
+                      <label class="form-check form-switch m-0"><input class="form-check-input item-ativo" type="checkbox" checked><span class="form-check-label">Contador</span></label>
+                      <span class="form-help" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-content="Costuma ficar entre R$ 150 e R$ 500 por mês.">?</span>
+                    </div>
+                    <div class="input-group input-group-sm">
+                      <span class="input-group-text">R$</span>
+                      <input class="form-control item-valor" type="number" min="0" step="any" value="250" aria-label="Mensalidade do contador">
+                      <span class="input-group-text">/mês</span>
+                    </div>
+                  </div>
+
+                  <div class="item" data-grupo="pj" data-nome="Certificado digital, alvará e taxas">
+                    <div class="item-topo">
+                      <label class="form-check form-switch m-0"><input class="form-check-input item-ativo" type="checkbox" checked><span class="form-check-label">Certificado e taxas</span></label>
+                      <span class="form-help" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-content="Média mensal de e-CNPJ, alvará e TFE da prefeitura.">?</span>
+                    </div>
+                    <div class="input-group input-group-sm">
+                      <span class="input-group-text">R$</span>
+                      <input class="form-control item-valor" type="number" min="0" step="any" value="30" aria-label="Taxas mensais">
+                      <span class="input-group-text">/mês</span>
+                    </div>
+                  </div>
+
+                  <div class="item" data-grupo="pj" data-nome="Conta PJ e tarifas bancárias">
+                    <div class="item-topo">
+                      <label class="form-check form-switch m-0"><input class="form-check-input item-ativo" type="checkbox"><span class="form-check-label">Conta PJ e tarifas</span></label>
+                    </div>
+                    <div class="input-group input-group-sm">
+                      <span class="input-group-text">R$</span>
+                      <input class="form-control item-valor" type="number" min="0" step="any" value="0" aria-label="Tarifas bancárias">
+                      <span class="input-group-text">/mês</span>
+                    </div>
+                  </div>
+
+                  <div class="item" data-grupo="pj" data-nome="Outros custos do PJ">
+                    <div class="item-topo">
+                      <label class="form-check form-switch m-0"><input class="form-check-input item-ativo" type="checkbox"><span class="form-check-label">Outros custos</span></label>
+                      <span class="form-help" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-content="Equipamento, cursos, coworking etc.">?</span>
+                    </div>
+                    <div class="input-group input-group-sm">
+                      <span class="input-group-text">R$</span>
+                      <input class="form-control item-valor" type="number" min="0" step="any" value="0" aria-label="Outros custos do PJ">
+                      <span class="input-group-text">/mês</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <div class="subheader mb-2">Cooperativa</div>
+                <div class="row g-3">
+                  <div class="col-sm-4">
+                    <label class="form-label" for="taxaAdm">
+                      Taxa administrativa
+                      <span class="form-help ms-1" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus"
+                            data-bs-content="Parte que a cooperativa retém, incluindo os fundos obrigatórios.">?</span>
+                    </label>
+                    <div class="input-group input-group-sm">
+                      <input class="form-control" id="taxaAdm" type="number" min="0" max="100" step="0.5" value="5">
+                      <span class="input-group-text">%</span>
+                    </div>
+                  </div>
+                  <div class="col-sm-4">
+                    <label class="form-label" for="inssCoop">
+                      INSS do cooperado
+                      <span class="form-help ms-1" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus"
+                            data-bs-content="11% em serviço para empresa, 20% para pessoa física. Sempre limitado ao teto de R$ 8.475,55.">?</span>
+                    </label>
+                    <select class="form-select form-select-sm" id="inssCoop">
+                      <option value="0.11" selected>11% (para empresa)</option>
+                      <option value="0.20">20% (para pessoa física)</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-4">
+                    <div class="item item-simples" data-grupo="coop" data-nome="Outros custos do cooperado">
+                      <label class="form-check form-switch m-0 mb-1"><input class="form-check-input item-ativo" type="checkbox"><span class="form-check-label">Outros custos</span></label>
+                      <div class="input-group input-group-sm">
+                        <span class="input-group-text">R$</span>
+                        <input class="form-control item-valor" type="number" min="0" step="any" value="0" aria-label="Outros custos do cooperado">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="input-group input-group-sm">
-            <input class="form-control item-valor" type="number" min="0" step="any" value="0" aria-label="Outros custos do cooperado">
-            <span class="input-group-text">R$/mês</span>
+
+          <!-- Resultado (fixo ao rolar) -->
+          <div class="col-lg-5">
+            <div class="resultado">
+              <div class="card card-resultado">
+                <div class="card-body">
+                  <div class="subheader">Para empatar com o CLT, fature por mês</div>
+                  <div class="modelos-resumo mt-2" id="modelosResumo"></div>
+                </div>
+
+                <div class="card-body bg-body-tertiary">
+                  <div class="row g-2 text-center">
+                    <div class="col-4">
+                      <div class="subheader">Líquido CLT/mês</div>
+                      <div class="fw-bold fs-3" id="rLiquido">–</div>
+                    </div>
+                    <div class="col-4">
+                      <div class="subheader">Pacote CLT/ano</div>
+                      <div class="fw-bold fs-3" id="rPacote">–</div>
+                    </div>
+                    <div class="col-4">
+                      <div class="subheader">Alvo/ano</div>
+                      <div class="fw-bold fs-3 text-green" id="rAlvo">–</div>
+                    </div>
+                  </div>
+                  <div class="text-secondary small text-center mt-2">
+                    <span id="rLiquidoDetalhe"></span><br>
+                    <span id="rPacoteMes"></span> · <span id="rAlvoDetalhe"></span>
+                  </div>
+                </div>
+
+                <div class="card-body">
+                  <label class="form-label" for="proposta"><i class="ti ti-file-dollar me-1"></i>Simular uma proposta</label>
+                  <div class="input-group">
+                    <span class="input-group-text">R$</span>
+                    <input class="form-control" id="proposta" type="number" min="0" step="500" placeholder="Valor oferecido por mês">
+                  </div>
+                  <div id="propostaResultado"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detalhamento -->
+        <h2 class="secao-titulo">Como chegamos nesses valores</h2>
+        <div class="row g-3" id="modelos"></div>
+
+        <div class="card mt-3">
+          <div class="card-header">
+            <h3 class="card-title">Detalhamento do pacote CLT no ano</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-vcenter card-table tabela-clt">
+              <thead>
+                <tr><th>Item</th><th class="text-end">Bruto</th><th class="text-end">INSS</th><th class="text-end">IR</th><th class="text-end">Líquido</th></tr>
+              </thead>
+              <tbody id="cltLinhas"></tbody>
+              <tfoot id="cltTotal"></tfoot>
+            </table>
+          </div>
+          <div class="card-footer text-secondary small" id="custoEmpresa"></div>
+        </div>
+
+        <!-- Explicações -->
+        <h2 class="secao-titulo">Entenda cada item</h2>
+        <div class="row g-3 explicacoes">
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-header"><h3 class="card-title"><i class="ti ti-id-badge-2 me-1"></i>CLT</h3></div>
+              <div class="list-group list-group-flush">
+                <details class="list-group-item">
+                  <summary>INSS (desconto no salário)</summary>
+                  <p>Contribuição à Previdência, descontada do salário em faixas progressivas de 7,5% a 14%, até o teto de
+                    R$ 8.475,55. O desconto máximo fica em torno de R$ 988 por mês. Também é descontado no 13º e nas férias.
+                    Garante aposentadoria, auxílio-doença e salário-maternidade.</p>
+                </details>
+                <details class="list-group-item">
+                  <summary>Imposto de Renda retido na fonte (IRRF)</summary>
+                  <p>Calculado sobre o salário menos o INSS e R$ 189,59 por dependente (ou o desconto simplificado de R$ 607,20,
+                    o que for maior), pela tabela progressiva de 0% a 27,5%. Desde 2026 quem ganha até R$ 5.000 é isento e há
+                    redução parcial até R$ 7.350. O 13º é tributado separado do salário.</p>
+                </details>
+                <details class="list-group-item">
+                  <summary>FGTS (8%)</summary>
+                  <p>A empresa deposita 8% do salário, do 13º e das férias com o 1/3 numa conta da Caixa em seu nome. Não é
+                    descontado de você, mas só pode ser sacado em casos específicos: demissão sem justa causa, compra de imóvel,
+                    aposentadoria, doença grave ou saque-aniversário. Rende 3% ao ano + TR, abaixo da renda fixa. Por isso há a
+                    opção de não contar no pacote.</p>
+                </details>
+                <details class="list-group-item">
+                  <summary>13º salário</summary>
+                  <p>Um salário extra por ano, pago em duas parcelas (até 30/11 e até 20/12). Tem INSS e IR calculados à parte,
+                    sem somar com o salário do mês.</p>
+                </details>
+                <details class="list-group-item">
+                  <summary>Férias e 1/3</summary>
+                  <p>Depois de 12 meses você tem 30 dias de descanso pagos, mais 1/3 do salário como adicional. Dá para vender até
+                    10 dias (abono pecuniário): você trabalha esses dias e recebe por eles com 1/3, sem INSS e sem IR.</p>
+                </details>
+                <details class="list-group-item">
+                  <summary>Aviso prévio e multa de 40% do FGTS</summary>
+                  <p>Só existem se a empresa te demitir sem justa causa. O aviso prévio indenizado é de 30 dias + 3 dias por ano de
+                    empresa (até 90 dias). A multa é de 40% de todo o FGTS depositado durante o contrato. Você também passa a poder
+                    sacar o FGTS e pedir seguro-desemprego. Pedindo demissão, nada disso é pago.</p>
+                </details>
+                <details class="list-group-item">
+                  <summary>Quanto você custa para a empresa</summary>
+                  <p>Além do salário, uma empresa do Lucro Presumido ou Real paga cerca de 27,8% de encargos (20% de INSS patronal,
+                    ~2% de RAT e 5,8% de terceiros) mais o FGTS. Por isso muitas empresas conseguem pagar mais como PJ: é dinheiro
+                    que deixa de ir para encargos. Empresas do Simples (Anexos I a III) não pagam os 20%.</p>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-header"><h3 class="card-title"><i class="ti ti-briefcase me-1"></i>PJ e cooperado</h3></div>
+              <div class="list-group list-group-flush">
+                <details class="list-group-item">
+                  <summary>DAS e Fator R (Anexo III × Anexo V)</summary>
+                  <p>O DAS é a guia única do Simples, que junta IRPJ, CSLL, PIS, Cofins, ISS e a contribuição patronal. Serviços
+                    intelectuais, como desenvolvimento e consultoria, caem no Anexo V (a partir de 15,5%). Se o pró-labore for pelo
+                    menos 28% do faturamento (o "Fator R"), a empresa vai para o Anexo III (a partir de 6%). A alíquota efetiva
+                    sobe conforme o faturamento dos últimos 12 meses.</p>
+                </details>
+                <details class="list-group-item">
+                  <summary>Pró-labore (INSS 11% + IR)</summary>
+                  <p>É o "salário" do sócio. Tem INSS de 11% até o teto e IR pela mesma tabela da CLT. No Anexo III precisa ser
+                    28% do faturamento, então paga mais INSS e às vezes IR. No Anexo V basta 1 salário mínimo
+                    (R$ 1.621). Contribuir garante a aposentadoria e os benefícios do INSS.</p>
+                </details>
+                <details class="list-group-item">
+                  <summary>Distribuição de lucros</summary>
+                  <p>O que sobra depois do DAS, do pró-labore e dos custos é distribuído como lucro, isento de IR até R$ 50 mil por
+                    mês por empresa. Acima disso há retenção de 10% (Lei 15.270/2025), e quem tem renda acima de R$ 600 mil por ano
+                    pode pagar um imposto mínimo na declaração. Para distribuir todo o lucro isento é preciso escrituração contábil,
+                    que o contador faz.</p>
+                </details>
+                <details class="list-group-item">
+                  <summary>Contador e outros custos</summary>
+                  <p>Fora do MEI, na prática é preciso um contador para emitir guias, folha do pró-labore, declarações e balanço.
+                    Há também certificado digital (e-CNPJ), taxas da prefeitura e tarifas bancárias. O MEI não serve para a maioria
+                    das profissões intelectuais e tem limite de R$ 81 mil por ano.</p>
+                </details>
+                <details class="list-group-item">
+                  <summary>O que o PJ perde</summary>
+                  <p>Não há 13º, férias pagas, FGTS, aviso prévio, multa, seguro-desemprego nem estabilidade. O contrato pode
+                    acabar a qualquer momento. Por isso a calculadora converte tudo em valor anual e acrescenta a margem de
+                    segurança.</p>
+                </details>
+                <details class="list-group-item">
+                  <summary>Como funciona a cooperativa de trabalho</summary>
+                  <p>A cooperativa recebe do cliente, retém a taxa administrativa e os fundos obrigatórios e repassa o resto. Sobre o
+                    repasse ela desconta o INSS do cooperado (11% em serviço para empresa, 20% para pessoa física, até o teto) e o IR
+                    pela tabela progressiva. Não há contador nem DAS, mas também não há FGTS, 13º ou férias.</p>
+                </details>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- Resumo -->
-  <div class="row g-2 mb-3">
-    <div class="col-sm-4">
-      <div class="card p-3 h-100">
-        <div class="rotulo">Líquido CLT por mês</div>
-        <div class="valor" id="rLiquido">–</div>
-        <div class="small text-muted" id="rLiquidoDetalhe"></div>
+    <footer class="footer footer-transparent d-print-none">
+      <div class="container-xl text-center text-secondary small">
+        INSS, IR e Simples Nacional pelas regras de 2026. Valores estimados, apenas para referência: confirme com um contador.
       </div>
-    </div>
-    <div class="col-sm-4">
-      <div class="card p-3 h-100">
-        <div class="rotulo">Pacote CLT por ano</div>
-        <div class="valor" id="rPacote">–</div>
-        <div class="small text-muted" id="rPacoteMes"></div>
-      </div>
-    </div>
-    <div class="col-sm-4">
-      <div class="card p-3 h-100">
-        <div class="rotulo">Líquido necessário por ano</div>
-        <div class="valor text-success" id="rAlvo">–</div>
-        <div class="small text-muted" id="rAlvoDetalhe"></div>
-      </div>
-    </div>
+    </footer>
   </div>
+</div>
 
-  <!-- 3. Detalhamento CLT -->
-  <section class="card p-3 mb-3">
-    <h2 class="h5 fw-bold mb-2"><span class="passo">3</span> Detalhamento do pacote CLT (por ano)</h2>
-    <div class="table-responsive">
-      <table class="table table-sm align-middle mb-2 tabela-clt">
-        <thead>
-          <tr><th>Item</th><th class="text-end">Bruto</th><th class="text-end">INSS</th><th class="text-end">IR</th><th class="text-end">Líquido</th></tr>
-        </thead>
-        <tbody id="cltLinhas"></tbody>
-        <tfoot id="cltTotal"></tfoot>
-      </table>
-    </div>
-    <p class="small text-muted mb-0" id="custoEmpresa"></p>
-  </section>
-
-  <!-- 4. Quanto faturar -->
-  <section class="mb-3">
-    <h2 class="h5 fw-bold mb-2"><span class="passo">4</span> Quanto faturar por mês para empatar</h2>
-    <div class="row g-2" id="modelos"></div>
-  </section>
-
-  <!-- 5. Simular proposta -->
-  <section class="card p-3 mb-3">
-    <h2 class="h5 fw-bold mb-2"><span class="passo">5</span> Simular uma proposta</h2>
-    <div class="row g-2 align-items-end">
-      <div class="col-sm-6">
-        <label class="form-label" for="proposta">Valor oferecido por mês (R$)</label>
-        <input class="form-control" id="proposta" type="number" min="0" step="500" placeholder="Ex.: 12000">
-      </div>
-    </div>
-    <div class="table-responsive mt-3" id="propostaResultado"></div>
-  </section>
-
-  <!-- Explicações -->
-  <section class="card p-3 mb-3 explicacoes">
-    <h2 class="h5 fw-bold mb-2">Entenda cada item</h2>
-
-    <h3 class="h6 fw-bold">CLT</h3>
-    <details>
-      <summary>INSS (desconto no salário)</summary>
-      <p>Contribuição à Previdência, descontada do salário em faixas progressivas de 7,5% a 14%, até o teto de
-        R$ 8.475,55. O desconto máximo fica em torno de R$ 988 por mês. Também é descontado no 13º e nas férias.
-        Garante aposentadoria, auxílio-doença e salário-maternidade.</p>
-    </details>
-    <details>
-      <summary>Imposto de Renda retido na fonte (IRRF)</summary>
-      <p>Calculado sobre o salário menos o INSS e R$ 189,59 por dependente (ou o desconto simplificado de R$ 607,20,
-        o que for maior), pela tabela progressiva de 0% a 27,5%. Desde 2026 quem ganha até R$ 5.000 é isento e há
-        redução parcial até R$ 7.350. O 13º é tributado separado do salário.</p>
-    </details>
-    <details>
-      <summary>FGTS (8%)</summary>
-      <p>A empresa deposita 8% do salário, do 13º e das férias com o 1/3 numa conta da Caixa em seu nome. Não é
-        descontado de você, mas só pode ser sacado em casos específicos: demissão sem justa causa, compra de imóvel,
-        aposentadoria, doença grave ou saque-aniversário. Rende 3% ao ano + TR, abaixo da renda fixa. Por isso há a
-        opção de não contar no pacote.</p>
-    </details>
-    <details>
-      <summary>13º salário</summary>
-      <p>Um salário extra por ano, pago em duas parcelas (até 30/11 e até 20/12). Tem INSS e IR calculados à parte,
-        sem somar com o salário do mês.</p>
-    </details>
-    <details>
-      <summary>Férias e 1/3</summary>
-      <p>Depois de 12 meses você tem 30 dias de descanso pagos, mais 1/3 do salário como adicional. Dá para vender até
-        10 dias (abono pecuniário): você trabalha esses dias e recebe por eles com 1/3, sem INSS e sem IR.</p>
-    </details>
-    <details>
-      <summary>Aviso prévio e multa de 40% do FGTS</summary>
-      <p>Só existem se a empresa te demitir sem justa causa. O aviso prévio indenizado é de 30 dias + 3 dias por ano de
-        empresa (até 90 dias). A multa é de 40% de todo o FGTS depositado durante o contrato. Você também passa a poder
-        sacar o FGTS e pedir seguro-desemprego. Pedindo demissão, nada disso é pago.</p>
-    </details>
-    <details>
-      <summary>Quanto você custa para a empresa</summary>
-      <p>Além do salário, uma empresa do Lucro Presumido ou Real paga cerca de 27,8% de encargos (20% de INSS patronal,
-        ~2% de RAT e 5,8% de terceiros) mais o FGTS. Por isso muitas empresas conseguem pagar mais como PJ: é dinheiro
-        que deixa de ir para encargos. Empresas do Simples (Anexos I a III) não pagam os 20%.</p>
-    </details>
-
-    <h3 class="h6 fw-bold mt-3">PJ (Simples Nacional)</h3>
-    <details>
-      <summary>DAS e Fator R (Anexo III × Anexo V)</summary>
-      <p>O DAS é a guia única do Simples, que junta IRPJ, CSLL, PIS, Cofins, ISS e a contribuição patronal. Serviços
-        intelectuais, como desenvolvimento e consultoria, caem no Anexo V (a partir de 15,5%). Se o pró-labore for pelo
-        menos 28% do faturamento (o "Fator R"), a empresa vai para o Anexo III (a partir de 6%). A alíquota efetiva
-        sobe conforme o faturamento dos últimos 12 meses.</p>
-    </details>
-    <details>
-      <summary>Pró-labore (INSS 11% + IR)</summary>
-      <p>É o "salário" do sócio. Tem INSS de 11% até o teto e IR pela mesma tabela da CLT. No Anexo III precisa ser
-        28% do faturamento, então paga mais INSS e às vezes IR. No Anexo V basta 1 salário mínimo
-        (R$ 1.621). Contribuir garante a aposentadoria e os benefícios do INSS.</p>
-    </details>
-    <details>
-      <summary>Distribuição de lucros</summary>
-      <p>O que sobra depois do DAS, do pró-labore e dos custos é distribuído como lucro, isento de IR até R$ 50 mil por
-        mês por empresa. Acima disso há retenção de 10% (Lei 15.270/2025), e quem tem renda acima de R$ 600 mil por ano
-        pode pagar um imposto mínimo na declaração. Para distribuir todo o lucro isento é preciso escrituração contábil,
-        que o contador faz.</p>
-    </details>
-    <details>
-      <summary>Contador e outros custos</summary>
-      <p>Fora do MEI, na prática é preciso um contador para emitir guias, folha do pró-labore, declarações e balanço.
-        Há também certificado digital (e-CNPJ), taxas da prefeitura e tarifas bancárias. O MEI não serve para a maioria
-        das profissões intelectuais e tem limite de R$ 81 mil por ano.</p>
-    </details>
-    <details>
-      <summary>O que o PJ perde</summary>
-      <p>Não há 13º, férias pagas, FGTS, aviso prévio, multa, seguro-desemprego nem estabilidade. O contrato pode
-        acabar a qualquer momento. Por isso a calculadora converte tudo em valor anual e acrescenta a margem de
-        segurança.</p>
-    </details>
-
-    <h3 class="h6 fw-bold mt-3">Cooperado</h3>
-    <details>
-      <summary>Como funciona a cooperativa de trabalho</summary>
-      <p>A cooperativa recebe do cliente, retém a taxa administrativa e os fundos obrigatórios e repassa o resto. Sobre o
-        repasse ela desconta o INSS do cooperado (11% em serviço para empresa, 20% para pessoa física, até o teto) e o IR
-        pela tabela progressiva. Não há contador nem DAS, mas também não há FGTS, 13º ou férias.</p>
-    </details>
-  </section>
-
-  <p class="small text-muted text-center">
-    INSS, IR e Simples Nacional pelas regras de 2026. Valores estimados, apenas para referência: confirme com um contador.
-  </p>
-</main>
-
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.2/dist/js/tabler.min.js"></script>
 <script src="js/calculos.js"></script>
 <script src="js/app.js"></script>
 </body>

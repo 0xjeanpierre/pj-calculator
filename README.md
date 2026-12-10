@@ -25,7 +25,7 @@ Calcula quanto você precisa faturar como PJ ou cooperado para ganhar o mesmo qu
 - Taxa administrativa da cooperativa
 - INSS de 11% ou 20%, até o teto, e IR pela tabela progressiva
 
-Também dá para definir uma margem de segurança, escolher se vai tirar férias (faturar 11 ou 12 meses) e simular uma proposta para ver quanto sobra em cada modelo.
+O resultado fica fixo ao lado dos campos e atualiza enquanto você digita. Há tema claro e escuro. Também dá para definir uma margem de segurança, escolher se vai tirar férias (faturar 11 ou 12 meses) e simular uma proposta para ver quanto sobra em cada modelo.
 
 ## Como usar
 
@@ -34,10 +34,11 @@ Abra o link acima, ou baixe o repositório e abra o `index.html` no navegador. N
 ## Estrutura
 
 ```
-index.html        página
-css/style.css     estilos
+index.html        página (tema Tabler, sobre o Bootstrap)
+css/style.css     ajustes de estilo
 js/calculos.js    tabelas de 2026 e regras de cálculo
 js/app.js         interface
+js/tema.js        tema claro/escuro
 ```
 
 ## Aviso
