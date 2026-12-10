@@ -8,9 +8,9 @@
   <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
-<main class="container py-4">
+<main class="container py-3">
 
-  <div class="hero p-4 mb-4">
+  <div class="hero p-3 mb-3">
     <h1 class="h3 fw-bold mb-1">Quanto cobrar como PJ ou cooperado?</h1>
     <p class="mb-0 opacity-75">
       Informe o seu pacote CLT (salário, 13º, férias, FGTS e benefícios) e veja quanto faturar para empatar,
@@ -19,10 +19,10 @@
   </div>
 
   <!-- 1. Pacote CLT -->
-  <section class="card p-4 mb-4">
-    <h2 class="h5 fw-bold mb-3"><span class="passo">1</span> Seu pacote CLT</h2>
+  <section class="card p-3 mb-3">
+    <h2 class="h5 fw-bold mb-2"><span class="passo">1</span> Seu pacote CLT</h2>
 
-    <div class="row g-3">
+    <div class="row g-2">
       <div class="col-sm-6">
         <label class="form-label" for="salario">Salário bruto mensal (R$)</label>
         <input class="form-control" id="salario" type="number" min="0" step="100" value="7200">
@@ -48,7 +48,7 @@
       </div>
     </div>
 
-    <h3 class="h6 fw-bold mt-4 mb-1">Benefícios</h3>
+    <h3 class="h6 fw-bold mt-3 mb-1">Benefícios</h3>
     <p class="small text-muted mb-2">
       Ligue os que você recebe e informe o valor por mês ou em % do salário. Use o valor líquido, que é o que você
       teria que pagar do próprio bolso como PJ.
@@ -151,7 +151,7 @@
       </div>
     </div>
 
-    <h3 class="h6 fw-bold mt-4 mb-1">Rescisão (se for demitido sem justa causa)</h3>
+    <h3 class="h6 fw-bold mt-3 mb-1">Rescisão (se for demitido sem justa causa)</h3>
     <p class="small text-muted mb-2">
       Só existe se a empresa te demitir. Ligue se quiser somar ao pacote uma reserva mensal para isso.
     </p>
@@ -185,10 +185,10 @@
   </section>
 
   <!-- 2. PJ e cooperado -->
-  <section class="card p-4 mb-4">
-    <h2 class="h5 fw-bold mb-3"><span class="passo">2</span> Como PJ ou cooperado</h2>
+  <section class="card p-3 mb-3">
+    <h2 class="h5 fw-bold mb-2"><span class="passo">2</span> Como PJ ou cooperado</h2>
 
-    <div class="row g-3">
+    <div class="row g-2">
       <div class="col-sm-6">
         <label class="form-label" for="margem">Margem de segurança (%)</label>
         <input class="form-control" id="margem" type="number" min="0" step="5" value="10">
@@ -203,7 +203,7 @@
       </div>
     </div>
 
-    <h3 class="h6 fw-bold mt-4 mb-1">Custos mensais do PJ</h3>
+    <h3 class="h6 fw-bold mt-3 mb-1">Custos mensais do PJ</h3>
     <p class="small text-muted mb-2">Despesas que a empresa passa a ter, além dos impostos.</p>
     <div class="itens">
       <div class="item" data-grupo="pj" data-nome="Contador">
@@ -253,8 +253,8 @@
       </div>
     </div>
 
-    <h3 class="h6 fw-bold mt-4 mb-1">Cooperativa</h3>
-    <div class="row g-3">
+    <h3 class="h6 fw-bold mt-3 mb-1">Cooperativa</h3>
+    <div class="row g-2">
       <div class="col-sm-4">
         <label class="form-label" for="taxaAdm">Taxa administrativa (%)</label>
         <input class="form-control" id="taxaAdm" type="number" min="0" max="100" step="0.5" value="5">
@@ -284,7 +284,7 @@
   </section>
 
   <!-- Resumo -->
-  <div class="row g-3 mb-4">
+  <div class="row g-2 mb-3">
     <div class="col-sm-4">
       <div class="card p-3 h-100">
         <div class="rotulo">Líquido CLT por mês</div>
@@ -309,8 +309,8 @@
   </div>
 
   <!-- 3. Detalhamento CLT -->
-  <section class="card p-4 mb-4">
-    <h2 class="h5 fw-bold mb-3"><span class="passo">3</span> Detalhamento do pacote CLT (por ano)</h2>
+  <section class="card p-3 mb-3">
+    <h2 class="h5 fw-bold mb-2"><span class="passo">3</span> Detalhamento do pacote CLT (por ano)</h2>
     <div class="table-responsive">
       <table class="table table-sm align-middle mb-2 tabela-clt">
         <thead>
@@ -324,15 +324,15 @@
   </section>
 
   <!-- 4. Quanto faturar -->
-  <section class="mb-4">
-    <h2 class="h5 fw-bold mb-3"><span class="passo">4</span> Quanto faturar por mês para empatar</h2>
-    <div class="row g-3" id="modelos"></div>
+  <section class="mb-3">
+    <h2 class="h5 fw-bold mb-2"><span class="passo">4</span> Quanto faturar por mês para empatar</h2>
+    <div class="row g-2" id="modelos"></div>
   </section>
 
   <!-- 5. Simular proposta -->
-  <section class="card p-4 mb-4">
-    <h2 class="h5 fw-bold mb-3"><span class="passo">5</span> Simular uma proposta</h2>
-    <div class="row g-3 align-items-end">
+  <section class="card p-3 mb-3">
+    <h2 class="h5 fw-bold mb-2"><span class="passo">5</span> Simular uma proposta</h2>
+    <div class="row g-2 align-items-end">
       <div class="col-sm-6">
         <label class="form-label" for="proposta">Valor oferecido por mês (R$)</label>
         <input class="form-control" id="proposta" type="number" min="0" step="500" placeholder="Ex.: 12000">
@@ -342,8 +342,8 @@
   </section>
 
   <!-- Explicações -->
-  <section class="card p-4 mb-4 explicacoes">
-    <h2 class="h5 fw-bold mb-3">Entenda cada item</h2>
+  <section class="card p-3 mb-3 explicacoes">
+    <h2 class="h5 fw-bold mb-2">Entenda cada item</h2>
 
     <h3 class="h6 fw-bold">CLT</h3>
     <details>
