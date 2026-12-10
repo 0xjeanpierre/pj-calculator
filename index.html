@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLT × PJ × Cooperado</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f4f6fb; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .hero { background: linear-gradient(135deg, #2b2d8c, #4a9e7f); color: #fff; border-radius: 1rem; }
+    .card { border: 0; border-radius: 1rem; box-shadow: 0 4px 18px rgba(30, 40, 90, .07); }
+    .valor { font-size: 1.6rem; font-weight: 700; color: #2b2d8c; }
+    .rotulo { font-size: .85rem; color: #6c757d; text-transform: uppercase; letter-spacing: .04em; }
+    .form-control:focus { border-color: #4a9e7f; box-shadow: 0 0 0 .2rem rgba(74, 158, 127, .2); }
+    details summary { cursor: pointer; color: #6c757d; font-size: .9rem; }
+  </style>
+</head>
+<body>
+<main class="container py-4" style="max-width: 860px">
+
+  <div class="hero p-4 mb-4">
+    <h1 class="h3 fw-bold mb-1">Quanto cobrar como PJ ou cooperado?</h1>
+    <p class="mb-0 opacity-75">Informe o seu pacote CLT e veja o valor que empata (com 13º, férias, FGTS e benefícios).</p>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <div class="row g-3">
+      <div class="col-sm-6">
+        <label class="form-label" for="salario">Salário bruto (R$)</label>
+        <input class="form-control" id="salario" type="number" min="0" step="100" value="7200">
+      </div>
+      <div class="col-sm-6">
+        <label class="form-label" for="dependentes">Dependentes</label>
+        <input class="form-control" id="dependentes" type="number" min="0" step="1" value="0">
+      </div>
+      <div class="col-sm-6">
+        <label class="form-label" for="beneficios">VR, VA e bônus por mês (R$)</label>
+        <input class="form-control" id="beneficios" type="number" min="0" step="50" value="1300">
+      </div>
+      <div class="col-sm-6">
+        <label class="form-label" for="plano">Plano de saúde pago pela empresa (R$)</label>
+        <input class="form-control" id="plano" type="number" min="0" step="50" value="500">
+      </div>
+      <div class="col-sm-6">
+        <label class="form-label" for="margem">Margem de segurança (%)</label>
+        <input class="form-control" id="margem" type="number" min="0" step="5" value="10">
+      </div>
+      <div class="col-sm-6 d-flex align-items-end">
+        <div class="form-check form-switch mb-2">
+          <input class="form-check-input" id="ferias" type="checkbox" checked>
+          <label class="form-check-label" for="ferias">Tirar 30 dias de férias (faturar 11 meses)</label>
+        </div>
+      </div>
+    </div>
+
+    <details class="mt-3">
+      <summary>Ajustar o % líquido de cada modelo</summary>
+      <div class="row g-3 mt-1">
+        <div class="col-4">
+          <label class="form-label small" for="pCoop">Cooperado</label>
+          <input class="form-control form-control-sm" id="pCoop" type="number" step="0.1" value="91">
+        </div>
+        <div class="col-4">
+          <label class="form-label small" for="pPj3">PJ Simples III</label>
+          <input class="form-control form-control-sm" id="pPj3" type="number" step="0.1" value="90.7">
+        </div>
+        <div class="col-4">
+          <label class="form-label small" for="pPj5">PJ Simples V</label>
+          <input class="form-control form-control-sm" id="pPj5" type="number" step="0.1" value="81.2">
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-sm-4">
+      <div class="card p-3 h-100">
+        <div class="rotulo">Líquido CLT por mês</div>
+        <div class="valor" id="rLiquido">–</div>
+      </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="card p-3 h-100">
+        <div class="rotulo">Pacote CLT por ano</div>
+        <div class="valor" id="rPacote">–</div>
+      </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="card p-3 h-100">
+        <div class="rotulo">Líquido necessário por mês</div>
+        <div class="valor text-success" id="rAlvo">–</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <h2 class="h5 fw-bold mb-3">Valor bruto a cobrar por mês</h2>
+    <div class="row g-3 text-center">
+      <div class="col-sm-4"><div class="rotulo">Cooperado</div><div class="valor" id="rCoop">–</div></div>
+      <div class="col-sm-4"><div class="rotulo">PJ Simples III</div><div class="valor" id="rPj3">–</div></div>
+      <div class="col-sm-4"><div class="rotulo">PJ Simples V</div><div class="valor" id="rPj5">–</div></div>
+    </div>
+  </div>
+
+  <p class="small text-muted text-center">
+    INSS e IR pelas tabelas de 2026, com a redução do IR até R$ 7.350. Valores estimados, apenas para referência.
+  </p>
+</main>
+
+<script>
+  // Tabelas de 2026
+  const INSS = [[1621.00, 0.075], [2902.84, 0.09], [4354.27, 0.12], [8475.55, 0.14]];
+  const IR = [[2428.80, 0, 0], [2826.65, 0.075, 182.16], [3751.05, 0.15, 394.16],
+              [4664.68, 0.225, 675.49], [Infinity, 0.275, 908.73]];
+  const POR_DEPENDENTE = 189.59, SIMPLIFICADO = 607.20;
+
+  function inss(bruto) {
+    let total = 0, piso = 0;
+    for (const [teto, aliquota] of INSS) {
+      if (bruto <= piso) break;
+      total += (Math.min(bruto, teto) - piso) * aliquota;
+      piso = teto;
+    }
+    return total;
+  }
+
+  function ir(bruto, contribuicao, dependentes) {
+    const base = bruto - Math.max(contribuicao + dependentes * POR_DEPENDENTE, SIMPLIFICADO);
+    const [, aliquota, deducao] = IR.find(([teto]) => base <= teto);
+    let imposto = Math.max(0, base * aliquota - deducao);
+    if (bruto <= 5000) imposto = 0;
+    else if (bruto <= 7350) imposto = Math.max(0, imposto - (978.62 - 0.133145 * bruto));
+    return imposto;
+  }
+
+  function liquido(bruto, dependentes) {
+    const contribuicao = inss(bruto);
+    return bruto - contribuicao - ir(bruto, contribuicao, dependentes);
+  }
+
+  const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const num = id => parseFloat(document.getElementById(id).value) || 0;
+  const mostra = (id, v) => document.getElementById(id).textContent = brl(v);
+
+  function calcular() {
+    const salario = num("salario"), dep = num("dependentes");
+    const mensal = liquido(salario, dep);
+    const tercoFerias = liquido(salario * 4 / 3, dep) - mensal;
+    const fgts = 0.08 * salario * (13 + 1 / 3);
+    const pacote = mensal * 13 + tercoFerias + fgts + (num("beneficios") + num("plano")) * 12;
+    const meses = document.getElementById("ferias").checked ? 11 : 12;
+    const alvo = pacote / meses * (1 + num("margem") / 100);
+
+    mostra("rLiquido", mensal);
+    mostra("rPacote", pacote);
+    mostra("rAlvo", alvo);
+    mostra("rCoop", alvo / (num("pCoop") / 100));
+    mostra("rPj3", alvo / (num("pPj3") / 100));
+    mostra("rPj5", alvo / (num("pPj5") / 100));
+  }
+
+  document.querySelectorAll("input").forEach(el => el.addEventListener("input", calcular));
+  calcular();
+</script>
+</body>
+</html>
