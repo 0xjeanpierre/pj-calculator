@@ -1,0 +1,42 @@
+body { background: #f4f6fb; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 980px; }
+
+.hero { background: linear-gradient(135deg, #2b2d8c, #4a9e7f); color: #fff; border-radius: 1rem; }
+.card { border: 0; border-radius: 1rem; box-shadow: 0 4px 18px rgba(30, 40, 90, .07); }
+.valor { font-size: 1.6rem; font-weight: 700; color: #2b2d8c; }
+.rotulo { font-size: .85rem; color: #6c757d; text-transform: uppercase; letter-spacing: .04em; }
+.form-control:focus, .form-select:focus { border-color: #4a9e7f; box-shadow: 0 0 0 .2rem rgba(74, 158, 127, .2); }
+
+.passo {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.6rem; height: 1.6rem; margin-right: .4rem; border-radius: 50%;
+  background: #2b2d8c; color: #fff; font-size: .85rem;
+}
+
+/* Linhas de benefício/custo: liga-desliga + valor + unidade */
+.itens { display: grid; gap: .5rem; }
+.item {
+  display: grid; grid-template-columns: 1fr 220px; gap: .25rem 1rem; align-items: center;
+  padding: .5rem .75rem; border-radius: .6rem; background: #f8f9fc;
+}
+.item .form-text, .item .item-resolvido { grid-column: 1 / -1; margin: 0; }
+.item-resolvido { font-size: .8rem; color: #4a9e7f; text-align: right; }
+.item.inativo .input-group, .item.inativo .item-resolvido { opacity: .4; }
+.col-sm-4 .item { grid-template-columns: 1fr; background: none; padding: 0; }
+@media (max-width: 576px) { .item { grid-template-columns: 1fr; } }
+
+.desconto { color: #c0392b; }
+.tabela-clt tr.fora td { color: #adb5bd; }
+.tabela-clt tfoot th { border-top: 2px solid #2b2d8c; }
+
+.modelo { position: relative; display: flex; flex-direction: column; }
+.modelo.melhor { outline: 2px solid #4a9e7f; }
+.modelo .selo { position: absolute; top: .75rem; right: .75rem; }
+.detalhe li { display: flex; justify-content: space-between; gap: .5rem; padding: .15rem 0; border-bottom: 1px dashed #e3e6ef; }
+.detalhe li.desconto { color: #c0392b; }
+.detalhe li.custo { color: #b7791f; }
+.detalhe li.total { font-weight: 700; color: #2b2d8c; border-bottom: 0; }
+
+.explicacoes details { border-bottom: 1px solid #eef0f5; padding: .4rem 0; }
+.explicacoes summary { cursor: pointer; font-weight: 500; }
+.explicacoes details p { margin: .5rem 0 .25rem; color: #495057; font-size: .92rem; }

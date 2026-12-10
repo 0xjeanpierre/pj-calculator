@@ -1,0 +1,178 @@
+/* Interface: lê os campos, chama Calc (js/calculos.js) e mostra os resultados. */
+"use strict";
+
+(() => {
+  const $ = id => document.getElementById(id);
+  const num = id => parseFloat($(id).value) || 0;
+  const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const pct = v => (v * 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "%";
+
+  // Lê as linhas .item de um grupo e devolve as ligadas em R$/mês
+  function lerItens(grupo, salario) {
+    const itens = [];
+    for (const el of document.querySelectorAll(`.item[data-grupo="${grupo}"]`)) {
+      const ativo = el.querySelector(".item-ativo").checked;
+      const valor = parseFloat(el.querySelector(".item-valor").value) || 0;
+      const unidade = el.querySelector(".item-unidade")?.value || "brl";
+      const mensal = unidade === "pct" ? salario * valor / 100 : valor;
+
+      el.classList.toggle("inativo", !ativo);
+      const resolvido = el.querySelector(".item-resolvido");
+      if (resolvido) {
+        resolvido.textContent = unidade === "pct" ? `= ${brl(mensal)} por mês`
+          : salario > 0 ? `= ${pct(mensal / salario)} do salário` : "";
+      }
+      if (ativo && mensal > 0) itens.push({ nome: el.dataset.nome, mensal });
+    }
+    return itens;
+  }
+
+  // Ao trocar R$ ↔ %, converte o valor para manter o mesmo montante
+  function converterUnidade(select) {
+    const input = select.closest(".item").querySelector(".item-valor");
+    const salario = num("salario");
+    const valor = parseFloat(input.value) || 0;
+    if (!salario) return;
+    const convertido = select.value === "pct" ? valor / salario * 100 : salario * valor / 100;
+    input.value = Math.round(convertido * 100) / 100;
+  }
+
+  function renderClt(r) {
+    $("cltLinhas").innerHTML = r.linhas.map(l => `
+      <tr class="${l.foraDoTotal ? "fora" : ""}">
+        <td>${l.nome}${l.foraDoTotal ? ' <span class="badge text-bg-light">não somado</span>' : ""}</td>
+        <td class="text-end">${brl(l.bruto)}</td>
+        <td class="text-end desconto">${l.inss ? "− " + brl(l.inss) : "–"}</td>
+        <td class="text-end desconto">${l.ir ? "− " + brl(l.ir) : "–"}</td>
+        <td class="text-end fw-semibold">${brl(l.liquido)}</td>
+      </tr>`).join("");
+    $("cltTotal").innerHTML = `
+      <tr>
+        <th>Total no ano</th>
+        <th class="text-end">${brl(r.total.bruto)}</th>
+        <th class="text-end desconto">− ${brl(r.total.inss)}</th>
+        <th class="text-end desconto">− ${brl(r.total.ir)}</th>
+        <th class="text-end">${brl(r.total.liquido)}</th>
+      </tr>`;
+    $("custoEmpresa").textContent =
+      `Custo estimado para a empresa: ${brl(r.custoEmpresa)} por ano (${brl(r.custoEmpresa / 12)} por mês), ` +
+      `com ~${pct(Calc.ENCARGOS_EMPRESA)} de encargos sobre a folha + FGTS + benefícios.`;
+  }
+
+  function cardModelo(titulo, nota, r, meses, melhor) {
+    const linhas = r.descontos.map(d => `
+      <li class="${d.custo ? "custo" : "desconto"}">
+        <span>${d.nome}${d.aliquota !== undefined ? ` <small>(${pct(d.aliquota)})</small>` : ""}</span>
+        <span>− ${brl(d.anual)}</span>
+      </li>`).join("");
+    const descontoTotal = r.receita - r.liquido;
+    return `
+      <div class="col-md-4">
+        <div class="card p-3 h-100 modelo ${melhor ? "melhor" : ""}">
+          ${melhor ? '<span class="badge text-bg-success selo">Menor valor</span>' : ""}
+          <div class="rotulo">${titulo}</div>
+          <div class="valor">${brl(r.faturamento)}</div>
+          <div class="small text-muted mb-2">por mês, faturando ${meses} meses no ano</div>
+          ${nota ? `<div class="small mb-2">${nota}</div>` : ""}
+          <ul class="list-unstyled small detalhe mb-2">
+            <li><span>Faturamento no ano</span><span>${brl(r.receita)}</span></li>
+            ${linhas}
+            <li class="total"><span>Líquido no ano</span><span>${brl(r.liquido)}</span></li>
+          </ul>
+          <div class="small text-muted mt-auto">
+            Impostos e custos: ${pct(r.receita ? descontoTotal / r.receita : 0)} do faturamento
+          </div>
+          ${r.avisos.map(a => `<div class="small text-danger mt-1">${a}</div>`).join("")}
+        </div>
+      </div>`;
+  }
+
+  function renderProposta(valor, simuladores, pacote) {
+    if (valor <= 0) {
+      $("propostaResultado").innerHTML = "";
+      return;
+    }
+    const linhas = simuladores.map(({ titulo, simular }) => {
+      const r = simular(valor);
+      const diferenca = r.liquido - pacote;
+      const classe = diferenca >= 0 ? "text-success" : "text-danger";
+      return `
+        <tr>
+          <td>${titulo}</td>
+          <td class="text-end">${brl(r.liquido / 12)}</td>
+          <td class="text-end">${brl(r.liquido)}</td>
+          <td class="text-end ${classe}">${diferenca >= 0 ? "+" : "−"} ${brl(Math.abs(diferenca))}
+            <small>(${diferenca >= 0 ? "+" : "−"}${pct(Math.abs(pacote ? diferenca / pacote : 0))})</small></td>
+        </tr>`;
+    }).join("");
+    $("propostaResultado").innerHTML = `
+      <table class="table table-sm align-middle mb-0">
+        <thead><tr><th>Modelo</th><th class="text-end">Líquido médio/mês</th><th class="text-end">Líquido no ano</th>
+          <th class="text-end">Diferença para o pacote CLT</th></tr></thead>
+        <tbody>${linhas}</tbody>
+      </table>`;
+  }
+
+  function calcular() {
+    const salario = num("salario");
+    const dependentes = num("dependentes");
+
+    const clt = Calc.clt({
+      salario, dependentes,
+      venderFerias: $("venderFerias").checked,
+      contarFgts: $("contarFgts").checked,
+      beneficios: lerItens("beneficio", salario),
+    });
+    const pacote = clt.total.liquido;
+    const alvo = pacote * (1 + num("margem") / 100);
+    const meses = $("tirarFerias").checked ? 11 : 12;
+
+    $("rLiquido").textContent = brl(clt.liquidoMensal);
+    $("rLiquidoDetalhe").textContent = `salário − ${brl(clt.inssMensal)} de INSS − ${brl(clt.irMensal)} de IR`;
+    $("rPacote").textContent = brl(pacote);
+    $("rPacoteMes").textContent = `${brl(pacote / 12)} por mês, em média`;
+    $("rAlvo").textContent = brl(alvo);
+    $("rAlvoDetalhe").textContent = `pacote + ${num("margem")}% de margem (${brl(alvo / 12)} por mês)`;
+    renderClt(clt);
+
+    const custosPj = lerItens("pj", salario);
+    const custosCoop = lerItens("coop", salario);
+    const simuladores = [
+      {
+        titulo: "Cooperado",
+        nota: `Taxa de ${num("taxaAdm")}% e INSS de ${pct(parseFloat($("inssCoop").value))} sobre o repasse.`,
+        simular: faturamento => Calc.cooperado({
+          faturamento, meses, dependentes, custos: custosCoop,
+          taxaAdm: num("taxaAdm") / 100,
+          aliquotaInss: parseFloat($("inssCoop").value),
+        }),
+      },
+      {
+        titulo: "PJ Simples · Anexo III",
+        simular: faturamento => Calc.pj({ faturamento, meses, dependentes, custos: custosPj, anexo: "III" }),
+      },
+      {
+        titulo: "PJ Simples · Anexo V",
+        simular: faturamento => Calc.pj({ faturamento, meses, dependentes, custos: custosPj, anexo: "V" }),
+      },
+    ];
+
+    const resultados = simuladores.map(s => Calc.faturamentoNecessario(s.simular, alvo));
+    resultados[1].nota = `Pró-labore de ${brl(resultados[1].proLabore)} por mês (28% do faturamento, Fator R).`;
+    resultados[2].nota = `Pró-labore de ${brl(resultados[2].proLabore)} por mês (1 salário mínimo).`;
+    const menor = Math.min(...resultados.map(r => r.faturamento));
+
+    $("modelos").innerHTML = simuladores.map((s, i) =>
+      cardModelo(s.titulo, s.nota || resultados[i].nota, resultados[i], meses, resultados[i].faturamento === menor)
+    ).join("");
+
+    renderProposta(num("proposta"), simuladores, pacote);
+  }
+
+  document.addEventListener("change", e => {
+    if (e.target.matches(".item-unidade")) converterUnidade(e.target);
+    calcular();
+  });
+  document.addEventListener("input", calcular);
+  calcular();
+})();
